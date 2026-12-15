@@ -1,64 +1,45 @@
-@light-grey: #cacccf;
-@white: #fafafa;
-@off-white: #ebe5e5;
-@header-grey: rgba(64, 72, 83, 0.7);
-
-@blue100: rgba(30, 25, 74, 1);
-@blue75: rgba(61, 90, 128, 1);
-@blue50: rgba(152, 193, 217, 1);
-@blue25: rgba(224, 251, 252, 1);
-
-@salmon-light: rgba(235, 114, 85, 1);
-@salmon: rgba(238, 108, 77, 1);
-@salmon-med: rgba(247, 94, 57, 1);
-@salmon-dark: rgba(228, 71, 34, 1);
-
 /* random bc why not */
-@nonmini: ~'screen and (min-width: 550px)';
-
 /* tablet vertical */
-@tablet: ~'screen and (min-width: 768px)';
-
 * {
   box-sizing: border-box;
 }
-
 body {
   width: 100vw;
   height: 100vh;
-
-  @media @tablet {
+}
+@media screen and (min-width: 768px) {
+  body {
     background-image: none;
-    background-color: @light-grey;
+    background-color: #cacccf;
     padding-top: 70px;
   }
 }
-
 .page {
   margin: 0 auto;
   padding: 15px 15px 45px 15px;
   position: relative;
-
-  @media @tablet {
-    background-color: @white;
+}
+@media screen and (min-width: 768px) {
+  .page {
+    background-color: #fafafa;
     width: 990px;
     max-width: 95%;
     border-radius: 2px;
     box-shadow: 1px 3px 8px -1px #777c84;
   }
 }
-
 .splash-image {
   opacity: 0.5;
   position: fixed;
   min-width: 100vw;
   min-height: 100vh;
-  left: 50%; //
-  transform: translateX(-50%); //
+  left: 50%;
+  transform: translateX(-50%);
   z-index: -1;
   top: -15px;
-
-  @media @tablet {
+}
+@media screen and (min-width: 768px) {
+  .splash-image {
     position: static;
     display: inline-block;
     width: 510px;
@@ -69,79 +50,60 @@ body {
     transform: none;
   }
 }
-
-.content {
-  @media @tablet {
+@media screen and (min-width: 768px) {
+  .content {
     position: absolute;
     top: 90px;
     right: 20px;
     width: 630px;
   }
 }
-
 .content-lower {
   display: flex;
   flex-direction: column;
 }
-
 .header {
   background-color: rgba(61, 90, 128, 0.8);
   padding: 30px 30px;
   border-radius: 2px;
-  color: @off-white;
+  color: #ebe5e5;
   margin-bottom: 15px;
-
-  @media @tablet {
+}
+@media screen and (min-width: 768px) {
+  .header {
     padding-top: 45px;
     padding-bottom: 45px;
   }
 }
-
 h1 {
   font-size: 48px;
   font-family: 'Damion', cursive;
   font-weight: 500;
   margin-bottom: 30px;
   line-height: 60px;
-
-  @media @tablet {
+}
+@media screen and (min-width: 768px) {
+  h1 {
     font-size: 72px;
   }
 }
-
 h2 {
   font-family: 'Hind', sans-serif;
   font-size: 24px;
   font-weight: 400;
   line-height: 30px;
-
-  @media @tablet {
+}
+@media screen and (min-width: 768px) {
+  h2 {
     font-size: 30px;
   }
 }
-
-h3 {
-  font-family: 'Hind', sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 30px;
-
-  @media @tablet {
-    font-size: 22px;
-  }
-}
-
-form {
-  display: inline-block;
-}
-
 .button-container {
   text-align: center;
-  .button {
-    margin-right: 20px;
-  }
 }
-
+.button-container .button {
+  margin-right: 20px;
+}
 .button {
   display: inline-flex;
   justify-content: center;
@@ -159,57 +121,41 @@ form {
   height: 45px;
   margin: 0 auto 10px auto;
   align-self: center;
-
-  + .button {
-    @media @nonmini {
-      margin-left: 10px;
-    }
+}
+@media screen and (min-width: 550px) {
+  .button + .button {
+    margin-left: 10px;
   }
 }
-
 .primary-button {
-  background-color: @salmon-light;
-  background-image: linear-gradient(
-    to bottom,
-    fade(@salmon-light, 25%) 0%,
-    @salmon-dark 77%
-  );
-  color: @white;
+  background-color: #eb7255;
+  background-image: linear-gradient(to bottom, rgba(235, 114, 85, 0.25) 0%, #e44722 77%);
+  color: #fafafa;
   padding: 0 20px;
   min-width: 200px;
-
-  @media @tablet {
+}
+@media screen and (min-width: 768px) {
+  .primary-button {
     min-width: 180px;
   }
-
-  &:hover {
-    background-color: @salmon;
-  }
 }
-
+.primary-button:hover {
+  background-color: #ee6c4d;
+}
 .secondary-button {
   min-width: 200px;
-  background-color: @blue50;
-  background-image: linear-gradient(
-    to bottom,
-    fade(@blue25, 25%) 0%,
-    @blue50 77%
-  );
-  color: @white;
-
-  @media @nonmini {
+  background-color: #98c1d9;
+  background-image: linear-gradient(to bottom, rgba(224, 251, 252, 0.25) 0%, #98c1d9 77%);
+  color: #fafafa;
+}
+@media screen and (min-width: 550px) {
+  .secondary-button {
     width: 150px;
   }
-
-  @media @tablet {
-    // width: 180px;
-  }
-
-  &:hover {
-    background-color: @blue50;
-  }
 }
-
+.secondary-button:hover {
+  background-color: #98c1d9;
+}
 .about {
   max-width: 900px;
   margin-left: auto;
@@ -219,18 +165,17 @@ form {
   font-size: 16px;
   line-height: 30px;
   align-self: flex-start;
-
   background-color: white;
   padding: 15px;
   border-radius: 2px;
   margin-top: 15px;
-
-  @media @tablet {
+}
+@media screen and (min-width: 768px) {
+  .about {
     padding: 0;
     background-color: transparent;
   }
 }
-
 ul {
   max-width: 900px;
   margin-left: auto;
@@ -240,26 +185,6 @@ ul {
   line-height: 30px;
   list-style-type: circle;
 }
-
-textarea {
-  width: 100%;
-  margin-bottom: 30px;
-  font-family: 'Hind', sans-serif;
-  font-size: 14px;
-  line-height: 15px;
-  padding: 10px;
-  border-color: @light-grey;
-
-  &:focus {
-    outline: none;
-  }
-}
-
-.success-text,
-.error-text {
-  display: none;
-}
-
 .contact-modal {
   position: fixed;
   inset: 0;
@@ -268,21 +193,18 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 15px;
-
-  &[hidden] {
-    display: none;
-  }
 }
-
+.contact-modal[hidden] {
+  display: none;
+}
 .contact-modal-backdrop {
   position: absolute;
   inset: 0;
   background-color: rgba(30, 25, 74, 0.6);
 }
-
 .contact-modal-content {
   position: relative;
-  background-color: @white;
+  background-color: #fafafa;
   border-radius: 3px;
   box-shadow: 1px 3px 8px -1px #777c84;
   padding: 30px;
@@ -292,8 +214,7 @@ textarea {
   font-family: 'Hind', sans-serif;
   font-size: 18px;
   line-height: 30px;
-
-  a {
-    color: @blue75;
-  }
+}
+.contact-modal-content a {
+  color: #3d5a80;
 }
