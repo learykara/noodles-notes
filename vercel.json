@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/static/noodles_notes.pdf", "destination": "/", "permanent": false },
+    { "source": "/static/:path*", "destination": "/:path*", "permanent": true }
+  ]
+}

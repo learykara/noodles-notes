@@ -1,40 +1,23 @@
 # noodles-notes
 
-A simple web app for Noodle's Notes - 50 years of voyaging in Hawaii and the Pacific.
+A simple static site for Noodle's Notes - 50 years of voyaging in Hawaii and the Pacific.
 
-## Prerequisites
+Plain HTML, CSS and JavaScript. There is nothing to install or build.
 
-- Node.js >= 18.0.0
-- npm
+## Editing
 
-## Setup
+- `public/index.html`: home page
+- `public/sea-stories.html`: list of sea stories (add a story by copying an `<li>`)
+- `public/styles.css`: styles (`reset.css` is a standard browser reset)
+- `public/contact.js`: opens and closes the contact popup
+
+## Running locally
 
 ```bash
-# install dependencies
-npm install
-
-# build for production
-npm run build
-
-# build for development (with watch mode)
-npm run build:dev
-
-# start the server
-npm start
-
-# development mode (webpack watch + nodemon)
-npm run dev
-
-# serve with nodemon (auto-restart on server changes)
-npm run serve
+npx serve public
 ```
 
-## Development
+## Deployment
 
-The app uses:
-- **Backend**: Express.js server
-- **Frontend**: jQuery with vanilla JavaScript
-- **Build**: Webpack 5 with Babel 7 for transpilation
-- **Styles**: Less CSS preprocessor
-
-The webpack build process bundles JavaScript and compiles Less styles into a single `bundle.js` file in the `public` directory.
+Hosted on Vercel, which serves `public/` as is. `vercel.json` drops `.html` from URLs
+and redirects the old `/static/...` links.
